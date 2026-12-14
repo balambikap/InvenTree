@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>InvenTree Local Lab Guide</title>
+<style>body{font-family:Calibri,sans-serif;font-size:11pt}h1{color:#1F3864}h2{color:#2E5496}h3{color:#404040}pre{background:#f2f2f2;padding:8px;font-family:Consolas,monospace;font-size:10pt}table{border-collapse:collapse;width:100%;margin:8px 0}th,td{border:1px solid #999;padding:6px}th{background:#d9e2f3}</style>
+</head><body>
+<h1>InvenTree Local Lab Guide</h1>
+<p>Project: local InvenTree 1.7.6 stack plus the ARIVIEN Autopilot plugin and 23 hands-on labs.</p>
+<p>Owner: balambikaprathi25. Repo: https://github.com/balambikaprathi25/Learning</p>
+<h2>1. What InvenTree is</h2>
+<p>InvenTree is an open-source inventory management system. It keeps parts, stock, suppliers, purchase orders, builds, and users. It has a web page, a REST API, and a plugin system. In this project we run it on one machine with Docker.</p>
+<h2>2. How the project works</h2>
+<p>The app runs as five Docker containers:</p>
+<table><tr><th>Container</th><th>Job</th></tr>
+<tr><td>inventree-proxy</td><td>Caddy reverse proxy. Serves the web page and the API on port 80.</td></tr>
+<tr><td>inventree-server</td><td>Django app. Handles API requests and the web page.</td></tr>
+<tr><td>inventree-worker</td><td>Celery worker. Runs background tasks like the daily rollup.</td></tr>
+<tr><td>inventree-db</td><td>PostgreSQL database.</td></tr>
+<tr><td>inventree-cache</td><td>Redis cache and task queue.</td></tr></table>
+<p>Source code path: ~/inventree-lab/inventree-src</p>
+<p>Config and data path: ~/inventree-lab/inventree-src/contrib/container/inventree-data</p>
+<p>Setup scripts: ~/Downloads/inventree-setup</p>
+<p>Labs and report: ~/Downloads/inventree-setup/labs</p>
+<p>Evidence files: ~/inventree-lab/evidence/labs</p>
+<h2>3. How to start it</h2>
+<pre>cd ~/inventree-lab/inventree-src/contrib/container
+docker compose up -d</pre>
+<p>Wait 60 seconds. Then check health:</p>
+<pre>~/Downloads/inventree-setup/06-health-check.sh</pre>
+<p>Open the web page:</p>
+<pre>http://localhost
+</pre>
+<p>Login as admin:</p>
+<table><tr><th>Field</th><th>Value</th></tr>
+<tr><td>User name</td><td>admin</td></tr>
+<tr><td>Password</td><td>Inv-CTPD8zXzpAaJ</td></tr></table>
+<p>Read the password from the file:</p>
+</pre>
+<p>Login as admin:</p>
+<table><tr><th>Field</th><th>Value</th></tr>
+<tr><td>User name</td><td>admin</td></tr>
+<tr><td>Password</td><td>Inv-CTPD8zXzpAaJ</td></tr></table>
+<p>Read the password from the file:</p>
+<pre>cat ~/inventree-lab/evidence/.admin_password
+</pre>
+<p>Login as admin:</p>
+<table><tr><th>Field</th><th>Value</th></tr>
+<tr><td>User name</td><td>admin</td></tr>
+<tr><td>Password</td><td>Inv-CTPD8zXzpAaJ</td></tr></table>
+<p>Read the password from the file:</p>
+<pre>cat ~/inventree-lab/evidence/.admin_password
+</pre>
+<h2>4. Test users from lab 19</h2>
+<p>All three use the password Lab-Pass-12345.</p>
+<table><tr><th>User name</th><th>Can do</th><th>Cannot do</th></tr>
+<tr><td>lab-buyer</td><td>Read parts, create purchase orders</td><td>Add stock</td></tr>
+<tr><td>lab-dock</td><td>Add and change stock, read orders</td><td>Delete a part, create an order</td></tr>
+<tr><td>lab-exec</td><td>Read parts and stock</td><td>Create or change anything</td></tr></table>
+<h2>5. How to run the labs</h2>
+<pre>cd ~/Downloads/inventree-setup/labs
+source ~/inventree-lab/evidence/.lab_env
+export CONTAINER_DIR=~/inventree-lab/inventree-src/contrib/container
+python3 run_labs.py 11 12 13
+python3 run_labs.py
+</pre>
+<p>Each lab writes one evidence file in ~/inventree-lab/evidence/labs. The summary is REPORT.md.</p>
+<p>All 23 labs pass: 271 checks, 0 fail.</p>
+<h2>6. The Autopilot plugin</h2>
+<p>Package: ~/Downloads/Learning/arivien_autopilot. It is installed inside the containers with pip.</p>
+<p>It records two things: AP_PartLog (one row per part save) and AP_Signal (a daily rollup task).</p>
+<p>The plugin uses a post_save receiver with weak=False, because InvenTree 1.7.6 has no part-saved event.</p>
+<p>If you recreate the containers, reinstall the plugin:</p>
+<pre>cd ~/inventree-lab/inventree-src/contrib/container
+for svc in inventree-server inventree-worker; do
+  docker compose cp ~/Downloads/Learning/arivien_autopilot $svc:/tmp/ap_pkg
+  docker compose exec -T $svc pip install --no-deps --no-build-isolation --force-reinstall /tmp/ap_pkg
+done
+docker compose restart inventree-server inventree-worker
+</pre>
+<h2>7. Problems we faced and how we fixed them</h2>
+<table><tr><th>Problem</th><th>Fix</th></tr>
+<tr><td>Plugin tables did not exist</td><td>Ran makemigrations and migrate --run-syncdb.</td></tr>
+<tr><td>post_save receiver was lost</td><td>Used weak=False and a dispatch_uid.</td></tr>
+<tr><td>API token returned 401</td><td>Minted a v2 token with ApiToken.generate_v2_token().</td></tr>
+<tr><td>Role seeds did nothing</td><td>Granted Permission rows to the group directly.</td></tr>
+<tr><td>Web login showed an error after the password</td><td>Removed plugin model permissions that broke /api/user/me/?roles=true.</td></tr>
+<tr><td>Parallel receives over-received</td><td>Recorded as a finding; not fixed.</td></tr>
+<tr><td>Barcode scan wrote no result row</td><td>Recorded as a finding; not fixed.</td></tr></table>
+<h2>8. Daily use</h2>
+<p>Start:</p>
+<pre>cd ~/inventree-lab/inventree-src/contrib/container
+docker compose up -d
+</pre>
+<p>Stop:</p>
+<pre>cd ~/inventree-lab/inventree-src/contrib/container
+docker compose stop
+</pre>
+<p>Health check:</p>
+<pre>~/Downloads/inventree-setup/06-health-check.sh
+</pre>
+<h2>9. Notes</h2>
+<ul>
+<li>Use http://localhost, not 127.0.0.1.</li>
+<li>Keep the API token out of git and out of chat.</li>
+<li>Data lives in inventree-data and survives docker compose stop.</li>
+<li>The GitHub token used for the push must be revoked now.</li>
+</ul>
+</body></html>
