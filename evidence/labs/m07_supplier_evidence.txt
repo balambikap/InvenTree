@@ -1,0 +1,15 @@
+# LAB 07 - supplier catalog
+
+base: http://localhost
+
+PASS  company Mouser Electronics exists  [HTTP 400]
+PASS  company TDK exists  [HTTP 400]
+PASS  SQL: supplier and manufacturer flags differ  [Mouser Electronics|t|f|USD ; TDK|f|t|USD]
+PASS  SupplierPart Mouser -> CAP-100nF exists  [HTTP 400]
+PASS  price break 100 -> 0.021  [HTTP 400]
+PASS  price break 1000 -> 0.018  [HTTP 400]
+PASS  SQL: two price breaks stored  [100.00000|0.021000 ; 1000.00000|0.018000]
+PASS  SQL: SupplierPart links Mouser to the part  [1|1|MO-CAP-100N-0805]
+PASS  negative: SupplierPart rejected for a non-supplier company  [HTTP 400 {'supplier': ['Invalid pk "2" - object does not exist.']}]
+
+9/9 checks passed

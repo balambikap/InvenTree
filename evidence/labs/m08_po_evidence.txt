@@ -1,0 +1,20 @@
+# LAB 08 - purchase order lifecycle
+
+base: http://localhost
+
+PASS  supplier part for Mouser found
+PASS  create purchase order PO-0041  [HTTP 201 {'pk': 41, 'created_by': {'pk': 1, 'username': 'admin', 'first_name': '', 'last_name': '',]
+PASS  add a line of 5000 units  [HTTP 201]
+PASS  negative: complete before issue is refused  [HTTP 400]
+PASS  issue the order (status 20)  [HTTP 201]
+PASS  SQL: status 20 after issue  [41|20|PO-0041]
+PASS  receive 3000 into WH1/A1/B14  [HTTP 201 [{'pk': 685, 'part': 1, 'quantity': 3000.0, 'serial': '', 'batch': '', 'location]
+PASS  SQL: stock grew by 3000  [30451.00000]
+PASS  negative: complete with an incomplete line is refused  [HTTP 400 {'accept_incomplete': ['Order has incomplete line items']}]
+PASS  receive the rest (2000)  [HTTP 201 [{'pk': 686, 'part': 1, 'quantity': 2000.0, 'serial': '', 'batch': '', 'location]
+PASS  complete call is accepted or already done  [HTTP 400 {'detail': 'Purchase Order is already Complete', 'transition': 'comple]
+PASS  SQL: status 30 after complete  [41|30]
+PASS  SQL: received rows carry a batch or price  [2000.00000|| ; 3000.00000|| ; 5.00000||]
+PASS  negative: receive on a cancelled PO is refused  [HTTP 400 {'non_field_errors': ["Lines can only be received against an order marked as 'PLACED'"]}]
+
+14/14 checks passed

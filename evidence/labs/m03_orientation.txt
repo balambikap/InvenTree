@@ -1,0 +1,15 @@
+# LAB 03 - orientation
+
+base: http://localhost
+
+PASS  source commit is the pinned one  [661af73ed]
+PASS  LICENSE is MIT  [MIT License  ]
+PASS  api_version.py names the REST contract  [4:INVENTREE_API_VERSION = 595]
+PASS  barcode engine plugin files exist  [api.py, helper.py, __init__.py, mixins.py]
+PASS  order/status_codes.py holds the status class  [8:class PurchaseOrderStatus(StatusCode):
+30:class PurchaseOr]
+PASS  scheduled tasks found in tasks.py  [13 hits]
+PASS  compose file names its images  [# image: inventree/inventree:stable ;         image: postgres:17 ;         image: redis:7-alpine ;  ]
+PASS  negative: 'class Supplier' has no hits (it is a Company role)  [no hits]
+
+8/8 checks passed

@@ -1,0 +1,43 @@
+=== 1. CONTAINER STATE ===
+NAME               IMAGE                        COMMAND                  SERVICE            CREATED        STATUS                 PORTS
+inventree-cache    redis:7-alpine               "docker-entrypoint.s…"   inventree-cache    47 hours ago   Up 8 hours (healthy)   6379/tcp
+inventree-db       postgres:17                  "docker-entrypoint.s…"   inventree-db       2 days ago     Up 8 hours (healthy)   5432/tcp
+inventree-proxy    caddy:alpine                 "caddy run --config …"   inventree-proxy    2 days ago     Up 8 hours (healthy)   0.0.0.0:80->80/tcp, [::]:80->80/tcp, 0.0.0.0:443->443/tcp, [::]:443->443/tcp, 443/udp, 2019/tcp
+inventree-server   inventree/inventree:stable   "/bin/bash ./init.sh…"   inventree-server   47 hours ago   Up 8 hours (healthy)   8000/tcp
+inventree-worker   inventree/inventree:stable   "/bin/bash ./init.sh…"   inventree-worker   47 hours ago   Up 8 hours (healthy)   8000/tcp
+
+=== 2. WEB PAGE ===
+HTTP 302 from http://localhost/
+
+=== 2b. WEB PAGE FILES (JavaScript and CSS) ===
+/static/web/assets/index-IgIktkoT.js -> HTTP 200
+
+=== 3. AUTHENTICATED API CALL (/api/part/) ===
+[
+    {
+        "active": true,
+        "assembly": false,
+        "barcode_hash": "",
+        "category": 1,
+        "category_name": "Electronics",
+        "component": true,
+        "creation_date": "2026-12-12",
+        "creation_user": null,
+        "default_expiry": 0,
+        "default_location": null,
+        "description": "receiver probe",
+        "full_name": "AP-LAB13",
+        "image": null,
+        "IPN": null,
+        "is_template": false,
+        "keywords": null,
+        "link": null,
+        "locked": false,
+No JSON reply
+
+=== 4. DATABASE PROOF (part_part count) ===
+ count 
+-------
+    19
+(1 row)
+

@@ -1,0 +1,9 @@
+# LAB 10 - ORM shell pack
+
+base: http://localhost
+
+PASS  shell: component count printed  [118 objects imported automatically (use -v 2 for details).]
+PASS  shell: tracked stock by batch printed
+PASS  shell: can_build answers  [can_build 0]
+
+3/3 checks passed

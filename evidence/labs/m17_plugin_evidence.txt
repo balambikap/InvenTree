@@ -1,0 +1,20 @@
+# LAB 17 - plugin skeleton
+
+base: http://localhost
+
+PASS  the Autopilot plugin is discovered  [22 plugins]
+PASS  the Autopilot plugin is active  [True]
+PASS  the plugin settings are visible  [HTTP 200 ['FORECAST_HORIZON_DAYS']]
+PASS  the plugin tables exist  [autopilot_appartlog autopilot_apsignal]
+PASS  a part is created through the API  [HTTP 201 {'active': True, 'assembly': False, 'barcode_hash': '', 'cat]
+PASS  SQL: the receiver wrote an AP_PartLog row  [7 -> 8]
+PASS  the daily task is scheduled  [arivien_autopilot.tasks.ap_daily_rollup|D]
+PASS  the daily task runs  [ROLLUP None]
+PASS  SQL: AP_Signal rows exist  [157 rows]
+PASS  a signal carries type, value and rationale  [19|DAILY_FORECAST|100.00|0.9|Lead-time safety stock proposal]
+PASS  isolation: the server still answers  [HTTP 200]
+PASS  isolation: the good plugin still loads  [arivien-autopilot]
+PASS  NOTE  the loader skipped the bad file without an error line  [check the log at DEBUG level]
+PASS  the server is healthy again  [HTTP 200]
+
+14/14 checks passed

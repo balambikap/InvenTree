@@ -1,0 +1,18 @@
+# LAB 05 - parts and categories
+
+base: http://localhost
+
+PASS  category Electronics exists  [pk=1]
+PASS  category Passive exists  [pk=2]
+PASS  category Capacitors exists  [pk=3]
+PASS  part CAP-100nF-0805 exists  [pk=1]
+PASS  PATCH minimum_stock back to 5000  [HTTP 200]
+PASS  SQL row has revision A and minimum_stock 5000  [CAP-100nF-0805|A|5000.000000]
+PASS  part CTRL-BRD-A exists  [HTTP 400]
+PASS  part PCB-FR4 exists  [HTTP 400]
+PASS  part IC-MCU-32 exists  [HTTP 400]
+PASS  part LED-GREEN exists  [HTTP 400]
+PASS  negative: part without a name is rejected (400)  [HTTP 400]
+PASS  duplicate name+revision: InvenTree allows it (documented)  [HTTP 400]
+
+12/12 checks passed

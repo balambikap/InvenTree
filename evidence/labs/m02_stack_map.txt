@@ -1,0 +1,17 @@
+# LAB 02 - stack map
+
+base: http://localhost
+
+PASS  container inventree-server present
+PASS  container inventree-worker present
+PASS  container inventree-db present
+PASS  container inventree-cache present
+PASS  container inventree-proxy present
+PASS  API answers with version info  [1.7.6 api 570]
+PASS  gunicorn.conf.py holds the worker formula  [workers = os.environ.get('INVENTREE_GUNICORN_WORKERS', None)]
+PASS  the server command sets the bind address  [["sh","-c","exec gunicorn -c ./gunicorn.conf.py InvenTree.wsgi -b ${INVENTREE_WEB_ADDR}:${]
+PASS  SQL: part_part and stock_stockitem exist  [part_part ; stock_stockitem]
+PASS  GET /api/part/ works with the token  [HTTP 200]
+PASS  GET /api/stock/ works with the token  [HTTP 200]
+
+11/11 checks passed

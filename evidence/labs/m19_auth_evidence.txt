@@ -1,0 +1,20 @@
+# LAB 19 - role matrix
+
+base: http://localhost
+
+PASS  three role users exist with tokens  [['lab-buyer', 'lab-dock', 'lab-exec']]
+PASS  dock: adding stock is allowed  [HTTP 201]
+PASS  dock: deleting a part is refused  [HTTP 403]
+PASS  dock: creating a purchase order is refused  [HTTP 403]
+PASS  buyer: reading a part is allowed  [HTTP 200]
+PASS  buyer: adding stock is refused  [HTTP 403]
+PASS  exec: listing parts is allowed  [HTTP 200]
+PASS  exec: creating a part is refused  [HTTP 403]
+PASS  SQL: the RuleSet rows exist  [lab-buyer|part_category|f|f|f|f ; lab-buyer|pricing|f|f|f|f ; lab-buyer|bom|f|f|f|f ; lab-buyer|stock_location|f|f|f|f ;]
+PASS  negative: no token is refused  [HTTP 401]
+PASS  SQL: the dock token is revoked  [cally (use -v 2 for details).
+
+REVOKED 0]
+PASS  a revoked token is refused  [HTTP 401]
+
+12/12 checks passed

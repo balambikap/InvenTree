@@ -1,0 +1,20 @@
+# LAB 13 - atomicity and receiver
+
+base: http://localhost
+
+PASS  shell: 'boom' fired inside the atomic block  [26-12-11 00:00:00) while time zone support is active.
+  warnings.warn(]
+PASS  SQL: no stock row was added  [44 -> 44]
+PASS  SQL: the quantity did not move  [99169.0 -> 99169.0]
+PASS  SQL: the PO line still shows nothing received  [0.00000]
+PASS  a post_save receiver fired once on create  [RECEIVER-FIRED 1]
+PASS  SQL: the receiver's part row exists  [6|AP-LAB13
+17|AP-LAB13]
+PASS  negative: a raising receiver stops the save  [ECEIVER-FIRED 1
+RECEIVER-RAISED receiver refused the save
+RAISE-ROWS 0]
+PASS  negative: no row survives the refused save  [D receiver refused the save
+RAISE-ROWS 0]
+PASS  stock/models.py ships its own receivers  [2]
+
+9/9 checks passed

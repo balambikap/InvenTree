@@ -1,0 +1,25 @@
+# LAB 09 - BOM and build
+
+base: http://localhost
+
+PASS  BOM line PCB-FR4 x1 exists  [bom pk=1]
+PASS  BOM line IC-MCU-32 x1 exists  [bom pk=2]
+PASS  BOM line CAP-100nF-0805 x2 exists  [bom pk=3]
+PASS  BOM line LED-GREEN x1 exists  [bom pk=4]
+PASS  BOM has four lines  [4 lines]
+PASS  components have stock at B14  [4|1012.00000 ; 3|2700.00000]
+PASS  create a build for 100 units  [HTTP 201 {'pk': 9, 'title': '', 'barcode_hash': '', 'batch': None, 'creation_date': '2026]
+PASS  negative: complete without allocation is refused  [HTTP 400 {'outputs': ['This field is required.'], 'location': ['This field is required.']}]
+PASS  negative: finish with nothing allocated is refused  [HTTP 400 {'accept_unallocated': ['Required stock has not been fully allocated'], 'accept_incomplete]
+PASS  allocate untracked components to the build  [HTTP 201 {'items': [{'build_line': 33, 'stock_item': 327, 'quantity': '100.00000', 'output': None},]
+PASS  capacitor stock row chosen for allocation  [(441, 300.0)]
+PASS  create 100 serialised outputs  [HTTP 201, 100 rows]
+PASS  complete the outputs (async task accepted)  [HTTP 200 {'task_id': 'f0043cc2a32f43e8a26b33d5ac3fa589', 'exists': True, 'pendi]
+PASS  SQL: 100 outputs completed  [9|20|100]
+PASS  finish the build  [HTTP 201 {'accept_overallocated': 'reject', 'accept_unallocated': True, 'accept_incomplete': False}]
+PASS  SQL: build status 40  [9|40|100]
+PASS  SQL: 100 finished assemblies in stock  [100|100.00000]
+PASS  SQL: the allocated capacitor row lost 200  [row 441: 300.0 -> 100.00000]
+PASS  SQL: BuildItem rows link a build line to stock  [17|322|100.00000 ; 13|18|100.00000 ; 1|18|100.00000]
+
+19/19 checks passed

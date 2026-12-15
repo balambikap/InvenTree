@@ -1,0 +1,12 @@
+# LAB 04 - bring-up
+
+base: http://localhost
+
+PASS  five services healthy  [5 healthy lines]
+PASS  a superuser exists  [1 superusers]
+PASS  authenticated call returns 200  [HTTP 200]
+PASS  config_template.yaml readable in the source  [# InvenTree Configuration Template]
+PASS  SQL: part_part answers  [18 rows]
+PASS  negative: a bad token is refused (401)  [HTTP 401]
+
+6/6 checks passed

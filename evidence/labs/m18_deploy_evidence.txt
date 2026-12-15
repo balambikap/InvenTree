@@ -1,0 +1,30 @@
+# LAB 18 - production rehearsal
+
+base: http://localhost
+
+PASS  service inventree-server is up  [compose ps]
+PASS  service inventree-worker is up  [compose ps]
+PASS  service inventree-db is up  [compose ps]
+PASS  service inventree-cache is up  [compose ps]
+PASS  service inventree-proxy is up  [compose ps]
+PASS  every service reports healthy  [5 healthy]
+PASS  the image digest can be pinned  [inventree/inventree@sha256:f41bf1b301a50533a07a9d83450284b19cdde0a3e586e5f8048d0122e5d7521a]
+PASS  NOTE  pin this digest in production  [inventree/inventree@sha256:f41bf1b301a50533a07a9d83450284b19cdde0a3e586e5f8048d0122e5d7521a]
+PASS  config file carries debug  [debug:]
+PASS  config file carries log_level  [log_level:]
+PASS  config file carries json_log  [json_log:]
+PASS  config file carries sentry_enabled  [sentry_enabled:]
+PASS  config file carries plugins_enabled  [plugins_enabled:]
+PASS  init.sh owns the first start  [/home/balambika/inventree-lab/inventree-src/contrib/container/init.sh]
+PASS  init.sh creates the static/media/backup folders  [directories]
+PASS  init.sh copies the config template on first run  [config]
+PASS  NOTE  init.sh does NOT run migrate or collectstatic  [this compose starts gunicorn directly; run both by hand (see the blank page fix)]
+PASS  the static folder is populated for the web server  [2022 files]
+PASS  upgrade step 1: no pending migrations
+PASS  upgrade smoke: the API root answers  [HTTP 200]
+PASS  upgrade smoke: the part list answers  [HTTP 200]
+PASS  upgrade smoke: the worker heartbeat is fresh  [14 recent heartbeats]
+PASS  a pre-upgrade snapshot is taken  [1647713 bytes]
+PASS  NOTE  snapshot time (RTO input)  [0.2 s]
+
+24/24 checks passed

@@ -1,0 +1,19 @@
+# LAB 06 - stock truth drill
+
+base: http://localhost
+
+PASS  location WH1 exists  [HTTP 400]
+PASS  location A1 exists  [HTTP 400]
+PASS  location B14 exists  [HTTP 400]
+PASS  location WH2 exists  [HTTP 400]
+PASS  add stock 10000 @ WH1/A1/B14 batch RB-2291  [HTTP 201]
+PASS  SQL: stock row carries the batch  [1|3|10000.00000|RB-2291]
+PASS  stock count accepts the count  [HTTP 201]
+PASS  transfer 1000 to WH2  [HTTP 201 {'items': [{'pk': 680, 'quantity': '1000.00000', 'status': None, 'merge': False}], 'location': 4}]
+PASS  SQL: 9000 @ B14 and 1000 @ WH2  [2|10000.00000 ; 3|400.00000 ; 3|500.00000 ; 3|400.00000 ; 3|9000.00000 ; 3|2000.00000 ; 3|3000.00000 ; 3|2000.00000 ; 3|300.00000 ; 3|123.00000 ; 3|3000.00000 ; 3|500.00000 ; 3|400.00000 ; 3|500.00000 ; 3|123.00000 ; 3|500.00000 ; 3|500.00000 ; 3|400.00000 ; 3|5.00000 ; 3|2000.00000 ; 3|3000.00000 ; 3|2000.00000 ; 3|3000.00000 ; 3|500.00000 ; 3|500.00000 ; 3|400.00000 ; 3|500.00000 ; 3|400.00000 ; 3|500.00000 ; 4|9000.00000 ; 4|1000.00000 ; 4|9000.00000 ; 4|1000.00000 ; 4|9000.00000 ; 4|9000.00000 ; 4|1000.00000 ; 4|9000.00000 ; 4|123.00000 ; 4|1000.00000 ; 4|1000.00000 ; 4|1000.00000 ; 4|9000.00000 ; 4|1000.00000 ; 4|1000.00000 ; |200.00000 ; |200.00000 ; |200.00000]
+PASS  over-transfer: accepted, and the whole row moves (documented)  [HTTP 201, row now 9000.00000]
+PASS  negative: stock into missing location is blocked  [HTTP 400]
+PASS  serialised stock: 3 rows with the given serials  [3 serials]
+PASS  SQL: each of the three serials is its own row  [SN-718411|1.00000 ; SN-718413|1.00000 ; SN-718412|1.00000]
+
+13/13 checks passed

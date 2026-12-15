@@ -1,0 +1,21 @@
+# LAB 21 - backup and restore drill
+
+base: http://localhost
+
+PASS  backup: pg_dump wrote a file  [-rw-r--r-- 1 root root 608605 Dec 12 10:33 /tmp/lab21.dump]
+PASS  NOTE  backup took  [0.2 s]
+PASS  backup: the media folder is archived too  [-rw-r--r-- 1 root root 4830 Dec 12 10:33 /tmp/lab21_media.tgz]
+PASS  the live database has data to protect  [{'part_part': 18, 'stock_stockitem': 676, 'order_purchaseorder': 29, 'auth_user': 4}]
+PASS  a scratch database is created
+PASS  restore: pg_restore finished  [clean]
+PASS  NOTE  measured RTO for this dataset  [0.6 s]
+PASS  verify: every table matches the backup  [{'part_part': (18, 18), 'stock_stockitem': (676, 676), 'order_purchaseorder': (29, 29), 'auth_user': (4, 4)}]
+PASS  verify: the migration history survives the restore  [restored 816 vs live 816]
+PASS  verifier: API ping answers  [HTTP 200]
+PASS  verifier: stock SQL answers  [676]
+PASS  verifier: auth still refuses a bad token  [HTTP 401]
+PASS  verifier: audit is still current  [2026-12-12 10:33:43.665838+00]
+PASS  the verifier pack spots a missing row  [scratch 25, live 26]
+PASS  the drill database is removed  [dropped]
+
+15/15 checks passed

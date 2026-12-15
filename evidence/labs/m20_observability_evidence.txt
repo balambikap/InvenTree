@@ -1,0 +1,22 @@
+# LAB 20 - three planes
+
+base: http://localhost
+
+PASS  observability key log_level is configurable  [log_level]
+PASS  observability key json_log is configurable  [json_log]
+PASS  observability key db_logging is configurable  [db_logging]
+PASS  observability key sentry_enabled is configurable  [sentry_enabled]
+PASS  observability key debug_silk is configurable  [debug_silk]
+PASS  NOTE  DB round trip for a small list  [0.27 s]
+PASS  plane 1: the request log has structured events  [structlog]
+PASS  plane 1: the part change appears in the log  [log line]
+PASS  plane 2: the audit table has rows  [1875 rows]
+PASS  plane 2: the latest row names action and actor  [1|1|1|1]
+PASS  plane 3: the task table reports the last job  [part.tasks.rebuild_supplier_parts|t|2026-12-12 10:33:43.687426+00]
+PASS  health: the task plane is fresh  [44 rows in 15 min]
+PASS  health: queue depth is bounded  [1]
+PASS  health: audit started today  [2026-12-12 10:33:43.665838+00]
+PASS  negative: a bad payload answers 400  [HTTP 400]
+PASS  the 400 is visible in the request log  [log line]
+
+16/16 checks passed

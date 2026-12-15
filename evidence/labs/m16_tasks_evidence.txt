@@ -1,0 +1,17 @@
+# LAB 16 - task queue
+
+base: http://localhost
+
+PASS  the django-q schedule table is populated  [26 scheduled tasks]
+PASS  the queue tables exist  [django_q_ormq django_q_schedule django_q_task]
+PASS  two tasks went to the broker  [IDS 962a2f4ed20147f5b7addc34cbae5597 7a223ebb72cf4c79abbc28427cbd1033]
+PASS  the good task finished with success=true  [t|1]
+PASS  the bad task finished with success=false  [f|1|1316]
+PASS  the failure row keeps an error payload  [f|1|1316]
+PASS  the worker log shows the failing task  [worker log]
+PASS  the worker log names the cause  [log line]
+PASS  negative: an unpicklable task is refused  [26-12-11 00:00:00) while time zone support is active.
+  warnings.warn(]
+PASS  negative: nothing leaked into the queue  [0]
+
+10/10 checks passed

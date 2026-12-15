@@ -1,0 +1,10 @@
+# LAB 01 - component funnel
+
+base: http://localhost
+
+PASS  SQL: stock rows carry batch RB-2291  [1|1000.00000|RB-2291 ; 1|9000.00000|RB-2291 ; 1|1000.00000|RB-2291]
+PASS  SQL: BuildItem rows link a build to stock  [17|322|100.00000 ; 13|18|100.00000 ; 1|18|100.00000]
+PASS  recall path: build -> build line -> stock item  [5|322|100.00000 ; 4|18|100.00000 ; 2|18|100.00000]
+PASS  negative: receive into a missing location is refused  [HTTP 400]
+
+4/4 checks passed

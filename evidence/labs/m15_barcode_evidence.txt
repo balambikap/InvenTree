@@ -1,0 +1,17 @@
+# LAB 15 - barcode round-trip
+
+base: http://localhost
+
+PASS  a stock row exists to label
+PASS  the label payload comes from the model  [INV-SI329]
+PASS  the payload uses the short internal format  [INV-SI329]
+PASS  scan of an internal code answers 200  [HTTP 200 {'stockitem': {'pk': 329, 'api_url': '/api/stock/329/', 'ins]
+PASS  the scan resolves the same stock item  [scanned INV-SI329 -> pk 329]
+PASS  scan of a JSON code answers 200  [HTTP 200 keys=['barcode_data', 'barcode_hash', 'part', 'plugin', 'success']]
+PASS  negative: a code for a missing part is refused  [HTTP 400 {'plugin': 'None', 'barcode_data': '{"part": 999999}', 'barc]
+PASS  negative: garbage is refused (400)  [HTTP 400]
+PASS  negative: the reply carries a reason and a hash  [error=No match found for barcode data]
+PASS  the scan history endpoint answers 200  [HTTP 200]
+PASS  NOTE  history FINDING: API scans write no history row on 1.7.6  [the table common_barcodescanresult stays empty]
+
+11/11 checks passed

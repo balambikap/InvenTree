@@ -1,0 +1,19 @@
+# LAB 22 - forecast slice
+
+base: http://localhost
+
+PASS  NOTE  synthetic series and backtest  [MAPE 7.4% over 6 weeks]
+PASS  backtest: MAPE is under 20 percent  [7.4%]
+PASS  backtest: the last week is held out  [6 pairs]
+PASS  the daily forecast task runs  [ imported automatically (use -v 2 for details).
+
+ROLLUP None]
+PASS  SQL: suggestions carry part, value, confidence, rationale  [18|DAILY_FORECAST|100.00|0.9|Lead-time safety stock proposa ; 17|DAILY_FORECAST|100.00|0.9|Lead-time safety stock propos]
+PASS  the approved suggestion becomes a draft order  [HTTP 201 {'pk': 35, 'created_by': {'pk': 1, 'username': 'admin', 'fir]
+PASS  SQL: the draft order is not placed  [35|10|PO-1797071785001]
+PASS  the order carries the AI rationale in its description  [AI suggestion approved by buyer]
+PASS  fail-safe: the API works while the worker is down  [HTTP 200]
+PASS  fail-safe: a human can still create an order  [HTTP 201]
+PASS  the worker is back  [HTTP 200]
+
+11/11 checks passed

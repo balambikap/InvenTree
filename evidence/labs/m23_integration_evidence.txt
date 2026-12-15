@@ -1,0 +1,19 @@
+# LAB 23 - exactly-once integration
+
+base: http://localhost
+
+PASS  the first order is created  [HTTP 201]
+PASS  negative: a duplicate reference is refused  [HTTP 400 {'reference': ['Purchase Order with this Reference already e]
+PASS  SQL: only one order carries the reference  [1 row]
+PASS  NOTE  a blind retry with a new reference makes two orders  [2 orders for one business need]
+PASS  the client creates the order once  [po 40]
+PASS  a retry returns the same order  [po 40]
+PASS  exactly-once: one order for one reference  [1 row]
+PASS  SQL: the order carries its line  [1500.00000]
+PASS  negative: a revoked token stops the run  [HTTP 401]
+PASS  the recovery run finds the existing order  [po 40]
+PASS  NOTE  reconciliation finds duplicates from before the client rule  [none]
+PASS  the created order is readable through the API  [HTTP 200]
+PASS  NOTE  audit rows that mention this object id  [2]
+
+13/13 checks passed

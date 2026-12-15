@@ -1,0 +1,20 @@
+# LAB 11 - API contract drill
+
+base: http://localhost
+
+PASS  list page carries count/next/previous/results  [HTTP 200, keys=['count', 'next', 'previous', 'results']]
+PASS  limit=2 returns two rows  [2]
+PASS  negative: an absurd offset is not a 500  [HTTP 200]
+PASS  PATCH minimum_stock = 6000  [HTTP 200]
+PASS  SQL: part_part holds 6000  [6000.000000]
+PASS  negative: POST without a name answers 400  [HTTP 400]
+PASS  error body names the missing field  [keys=['name']]
+PASS  error body gives a message list  [['This field is required.']]
+PASS  a stock row exists to count
+PASS  stock count action accepted  [HTTP 201 {'items': [{'pk': 671, 'quantity': '123.00000', 'status': None, 'merge]
+PASS  SQL: the counted row holds 123  [671|123.00000]
+PASS  negative: counting a missing row is refused  [HTTP 400]
+PASS  negative: the error names the bad pk  [{'items': {'0': {'pk': ['Invalid pk "999999" - object does not exist.']
+PASS  handbook path /api/stock/StockCount/ answers 404  [HTTP 404]
+
+14/14 checks passed

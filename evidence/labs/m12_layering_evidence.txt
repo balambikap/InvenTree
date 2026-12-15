@@ -1,0 +1,16 @@
+# LAB 12 - layering proof
+
+base: http://localhost
+
+PASS  shell: receive_line_item ran without HTTP  [MODEL-OK 500.00000 1]
+PASS  SQL: the model path added 500 units  [97369.0 -> 97869.0]
+PASS  endpoint: receive accepted 500 units  [HTTP 201 [{'pk': 675, 'part': 1, 'quantity': 500.0, 'serial': '', 'batch': '', ]
+PASS  SQL: the endpoint path added the same 500 units  [97869.0 -> 98369.0]
+PASS  two paths, one rule: both deltas are 500  [model 500, endpoint 500.0]
+PASS  race: both receive calls answered  [HTTP [201, 201]]
+PASS  NOTE  race FINDING: the dock can over-receive, the guard needs a row lock  [received 800.0 of 500, HTTP [201, 201]]
+PASS  negative: the model refuses a missing location  [jects imported automatically (use -v 2 for details).
+
+MODEL-REFUSED DoesNotExist]
+
+8/8 checks passed

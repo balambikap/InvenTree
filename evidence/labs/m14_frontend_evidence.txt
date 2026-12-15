@@ -1,0 +1,21 @@
+# LAB 14 - UI action trace
+
+base: http://localhost
+
+PASS  frontend path src/pages  [/home/balambika/inventree-lab/inventree-src/src/frontend/src/pages]
+PASS  frontend path src/tables  [/home/balambika/inventree-lab/inventree-src/src/frontend/src/tables]
+PASS  frontend path src/forms  [/home/balambika/inventree-lab/inventree-src/src/frontend/src/forms]
+PASS  frontend path src/contexts/ApiContext.tsx  [/home/balambika/inventree-lab/inventree-src/src/frontend/src/contexts/ApiContext.tsx]
+PASS  frontend path src/functions/api.tsx  [/home/balambika/inventree-lab/inventree-src/src/frontend/src/functions/api.tsx]
+PASS  frontend path src/states/ServerApiState.tsx  [/home/balambika/inventree-lab/inventree-src/src/frontend/src/states/ServerApiState.tsx]
+PASS  package.json brings Mantine  [@mantine/core]
+PASS  package.json has the lingui compile script  [lingui compile]
+PASS  root page answers 200 with HTML  [HTTP 200]
+PASS  the page points at the SPA bundle  [/static/web/assets/index-IgIktkoT.js]
+PASS  the bundle downloads  [HTTP 200, 1123408 bytes]
+PASS  the UI's PATCH shape is accepted  [HTTP 200]
+PASS  SQL: the row the form shows changed  [6100.000000]
+PASS  negative: a bad value answers 400  [HTTP 400]
+PASS  negative: the 400 is keyed by the form field  [{'minimum_stock': ['Invalid value']}]
+
+15/15 checks passed
